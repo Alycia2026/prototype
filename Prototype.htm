@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oman Smart Tourism - Complete AI-Powered Travel Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            max-width: 414px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+            box-shadow: 0 0 40px rgba(0,0,0,0.3);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-bar {
+            background: #f8f9fa;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #333;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 70px;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.3s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:active {
+            transform: scale(0.95);
+        }
+
+        .feature-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .feature-subtitle {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            width: 100%;
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #51cf66 0%, #37b24d 100%);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .badge {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #51cf66;
+        }
+
+        .badge-warning {
+            background: #ffa94d;
+        }
+
+        .badge-danger {
+            background: #ff6b6b;
+        }
+
+        .list-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .list-item-icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .list-item-content {
+            flex: 1;
+        }
+
+        .list-item-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .list-item-subtitle {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .list-item-action {
+            color: #667eea;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 414px;
+            width: 100%;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 20px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .bottom-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 12px;
+            transition: background 0.2s;
+        }
+
+        .bottom-nav-item.active {
+            background: #f0f0ff;
+        }
+
+        .bottom-nav-icon {
+            font-size: 24px;
+            transition: transform 0.2s;
+        }
+
+        .bottom-nav-item.active .bottom-nav-icon {
+            transform: scale(1.2);
+        }
+
+        .bottom-nav-label {
+            font-size: 10px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .bottom-nav-item.active .bottom-nav-label {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 360px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 25px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .close-modal {
+            background: #f0f0f0;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-list {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .tag {
+            background: #e8eaf6;
+            color: #667eea;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background: #e9ecef;
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .timeline-subtitle {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .action-buttons .btn {
+            flex: 1;
+        }
+
+        .wellness-card {
+            background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 12px;
+        }
+
+        .wellness-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .wellness-icon {
+            font-size: 32px;
+        }
+
+        .wellness-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #004d40;
+        }
+
+        .wellness-subtitle {
+            font-size: 12px;
+            color: #00695c;
+        }
+
+        .challenge-card {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 12px;
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .challenge-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #e65100;
+        }
+
+        .challenge-points {
+            background: #ff6f00;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .insurance-option {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .insurance-option:hover,
+        .insurance-option.selected {
+            border-color: #667eea;
+            background: #f0f0ff;
+        }
+
+        .insurance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .insurance-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .insurance-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .insurance-features {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .wearable-sync {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .wearable-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .wearable-status {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4a148c;
+            margin-bottom: 5px;
+        }
+
+        .wearable-detail {
+            font-size: 12px;
+            color: #6a1b9a;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋 85%</span>
+        </div>
+
+        <div class="header">
+            <h1>🇴🇲 Oman Smart Tourism</h1>
+            <p>Your Complete AI-Powered Travel Companion</p>
+        </div>
+
+        <div class="content">
+            <!-- HOME TAB -->
+            <div id="home" class="tab-content active">
+                <div class="card">
+                    <h3>👋 Welcome Back, Alycia!</h3>
+                    <p style="color: #666; font-size: 14px; margin-bottom: 15px;">Ready to explore Oman with 21 AI-powered features?</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value">1,250</div>
+                            <div class="stat-label">Points Earned</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Places Visited</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Badges Unlocked</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Active Challenges</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-header">
+                        <h3 class="section-title">🎯 Core Features</h3>
+                        <span class="badge badge-success">14 Features</span>
+                    </div>
+                    <div class="feature-grid">
+                        <div class="feature-card" onclick="switchTab('assistant')">
+                            <span class="feature-icon">🤖</span>
+                            <div class="feature-title">AI Assistant</div>
+                            <div class="feature-subtitle">Voice & Chat</div>
+                        </div>
+                        <div class="feature-card" onclick="switchTab('itinerary')">
+                            <span class="feature-icon">📋</span>
+                            <div class="feature-title">Smart Planner</div>
+                            <div class="feature-subtitle">AI Itinerary</div>
+                        </div>
+                        <div class="feature-card" onclick="switchTab('explore')">
+                            <span class="feature-icon">🗺️</span>
+                            <div class="feature-title">Explore</div>
+                            <div class="feature-subtitle">Destinations</div>
+                        </div>
+                        <div class="feature-card" onclick="openModal('arModal')">
+                            <span class="feature-icon">📱</span>
+                            <div class="feature-title">AR Navigation</div>
+                            <div class="feature-subtitle">Camera View</div>
+                        </div>
+                        <div class="feature-card" onclick="openModal('translatorModal')">
+                            <span class="feature-icon">🌐</span>
+                            <div class="feature-title">Translator</div>
+                            <div class="feature-subtitle">40+ Languages</div>
+                        </div>
+                        <div class="feature-card" onclick="openModal('emergencyModal')">
+                            <span class="feature-icon">🚨</span>
+                            <div class="feature-title">Emergency</div>
+                            <div class="feature-subtitle">SOS & Safety</div>
+                        </div>
+                        <div class="feature-card" onclick="openModal('expenseModal')">
+                            <span class="feature-icon">💰</span>
+                            <div class="feature-title">Expense Tracker</div>
+                            <div class="feature-subtitle">Budget Manager</div>
+                        </div>
+                        <div class="feature-card" onclick="openModal('marketplaceModal')">
+                            <span class="feature-icon">🛍️</span>
+                            <div class="feature-title">Marketplace</div>
+                            <div class="feature-subtitle">Local Products</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="section-header">
+                        <h3 class="section-title">✨ Enhanced Features</h3>
+                        <span class="badge badge-warning">7 New Features</span>
+                    </div>
+                    <div class="feature-grid">
+                        <div class="feature-card" onclick="openModal('voiceModal')">
+                            <span class="feature-icon">🎤</span>
+                            <div class="feature-title">Voice-First</div>
+                            <div class="feature-subtitle">"Hey Oman Guide"</div>
+                        </div>
+                        <div class="feature-card" onclick="openModal('signLanguageModal')">
+                            <span class="feature-icon">🤟</span>
+                            <div class="feature-title">Sign Language</div>
+                            <div class="feature-subtitle">ArSL, ASL, BSL</div>
+                        </div>
+                        <div class="feature-card" onclick="switchTab('challenges')">
+                            <span class="feature-icon">🏆</span>
+                            <div class="feature-title">Challenges</div>
+                            <div class="feature-subtitle">Gamification</div>
+                        </div>
+                        <div class="feature-card" onclick="switchTab('audio')">
+                            <span class="feature-icon">🎧</span>
+                            <div class="feature-title">Audio Tours</div>
+                            <div class="feature-subtitle">AI Generated</div>
+                        </div>
+                        <div class="feature-card" onclick="switchTab('wellness')">
+                            <span class="feature-icon">🧘</span>
+                            <div class="feature-title">Wellness</div>
+                            <div class="feature-subtitle">Health Guide</div>
+                        </div>
+                        <div class="feature-card" onclick="switchTab('insurance')">
+                            <span class="feature-icon">🛡️</span>
+                            <div class="feature-title">Insurance</div>
+                            <div class="feature-subtitle">Travel Protection</div>
+                        </div>
+                        <div class="feature-card" onclick="switchTab('wearables')">
+                            <span class="feature-icon">⌚</span>
+                            <div class="feature-title">Wearables</div>
+                            <div class="feature-subtitle">Watch Integration</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📍 Nearby Attractions</h3>
+                    <div class="list-item">
+                        <span class="list-item-icon">🕌</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Sultan Qaboos Grand Mosque</div>
+                            <div class="list-item-subtitle">2.3 km away • ⭐ 4.8</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                    <div class="list-item">
+                        <span class="list-item-icon">🏰</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Al Jalali Fort</div>
+                            <div class="list-item-subtitle">4.7 km away • ⭐ 4.6</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                    <div class="list-item">
+                        <span class="list-item-icon">🏖️</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Mutrah Corniche</div>
+                            <div class="list-item-subtitle">3.1 km away • ⭐ 4.9</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXPLORE TAB -->
+            <div id="explore" class="tab-content">
+                <div class="card">
+                    <h3>🔍 Discover Oman</h3>
+                    <div class="input-group">
+                        <input type="text" placeholder="Search destinations, activities...">
+                    </div>
+                    <div class="tag-list">
+                        <span class="tag">Historical</span>
+                        <span class="tag">Nature</span>
+                        <span class="tag">Adventure</span>
+                        <span class="tag">Cultural</span>
+                        <span class="tag">Beach</span>
+                        <span class="tag">Mountains</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🏜️ Wahiba Sands</h3>
+                    <div style="background: linear-gradient(135deg, #f5d068 0%, #e8a830 100%); height: 180px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 64px; margin-bottom: 15px;">🐪</div>
+                    <p style="color: #666; font-size: 14px; line-height: 1.6; margin-bottom: 12px;">Experience the breathtaking golden dunes of Wahiba Sands. Enjoy desert camping, dune bashing, and traditional Bedouin culture.</p>
+                    <div class="tag-list">
+                        <span class="tag">Desert</span>
+                        <span class="tag">Adventure</span>
+                        <span class="tag">Camping</span>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 15px; align-items: center; color: #666; font-size: 13px;">
+                        <span>⭐ 4.8</span>
+                        <span>•</span>
+                        <span>📍 180 km from Muscat</span>
+                        <span>•</span>
+                        <span>⏱️ 3-4 hours</span>
+                    </div>
+                    <button class="btn" style="margin-top: 15px;">View Details & Book Tour</button>
+                </div>
+
+                <div class="card">
+                    <h3>⛰️ Jebel Akhdar</h3>
+                    <div style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%); height: 180px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 64px; margin-bottom: 15px;">🏔️</div>
+                    <p style="color: #666; font-size: 14px; line-height: 1.6; margin-bottom: 12px;">The Green Mountain offers stunning terraced farms, cool climate, and spectacular views. Famous for rose water production.</p>
+                    <div class="tag-list">
+                        <span class="tag">Mountains</span>
+                        <span class="tag">Nature</span>
+                        <span class="tag">Hiking</span>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 15px; align-items: center; color: #666; font-size: 13px;">
+                        <span>⭐ 4.9</span>
+                        <span>•</span>
+                        <span>📍 150 km from Muscat</span>
+                        <span>•</span>
+                        <span>⏱️ Full day</span>
+                    </div>
+                    <button class="btn" style="margin-top: 15px;">View Details & Book Tour</button>
+                </div>
+            </div>
+
+            <!-- ITINERARY TAB -->
+            <div id="itinerary" class="tab-content">
+                <div class="card">
+                    <h3>📋 Create Smart Itinerary</h3>
+                    <div class="input-group">
+                        <label>Duration</label>
+                        <select>
+                            <option>1 Day</option>
+                            <option>2-3 Days</option>
+                            <option>4-7 Days</option>
+                            <option>1-2 Weeks</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Travel Style</label>
+                        <select>
+                            <option>Cultural & Heritage</option>
+                            <option>Adventure & Outdoors</option>
+                            <option>Beach & Relaxation</option>
+                            <option>Food & Dining</option>
+                            <option>Family-Friendly</option>
+                            <option>Romantic Getaway</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Budget (per day)</label>
+                        <select>
+                            <option>Budget (< 50 OMR)</option>
+                            <option>Moderate (50-150 OMR)</option>
+                            <option>Luxury (150+ OMR)</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="generateItinerary()">🤖 Generate AI Itinerary</button>
+                </div>
+
+                <div id="generatedItinerary" style="display: none;">
+                    <div class="card">
+                        <div class="section-header">
+                            <h3 class="section-title">✨ Your AI-Generated Itinerary</h3>
+                            <span class="badge">3 Days</span>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-icon">1️⃣</div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Day 1: Muscat Heritage</div>
+                                <div class="timeline-subtitle">
+                                    <div style="margin-top: 8px; line-height: 1.6;">
+                                        • 09:00 - Sultan Qaboos Grand Mosque<br>
+                                        • 12:00 - Lunch at Bait Al Luban<br>
+                                        • 14:00 - Royal Opera House<br>
+                                        • 16:00 - Mutrah Souq Shopping<br>
+                                        • 19:00 - Corniche Sunset Walk
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-icon">2️⃣</div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Day 2: Desert Adventure</div>
+                                <div class="timeline-subtitle">
+                                    <div style="margin-top: 8px; line-height: 1.6;">
+                                        • 06:00 - Drive to Wahiba Sands<br>
+                                        • 10:00 - Dune Bashing Experience<br>
+                                        • 13:00 - Traditional Bedouin Lunch<br>
+                                        • 15:00 - Desert Safari & Camel Ride<br>
+                                        • 19:00 - Overnight Desert Camp
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-icon">3️⃣</div>
+                            <div class="timeline-content">
+                                <div class="timeline-title">Day 3: Coastal Beauty</div>
+                                <div class="timeline-subtitle">
+                                    <div style="margin-top: 8px; line-height: 1.6;">
+                                        • 08:00 - Drive to Wadi Shab<br>
+                                        • 10:00 - Wadi Hiking & Swimming<br>
+                                        • 14:00 - Seafood Lunch in Sur<br>
+                                        • 16:00 - Turtle Reserve Visit<br>
+                                        • 19:00 - Return to Muscat
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn">💾 Save Itinerary</button>
+                            <button class="btn btn-secondary">✏️ Edit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ASSISTANT TAB -->
+            <div id="assistant" class="tab-content">
+                <div class="card">
+                    <h3>🤖 AI Travel Assistant</h3>
+                    <p style="color: #666; font-size: 13px; margin-bottom: 15px;">Powered by GPT-4 & BERT with 94.2% accuracy</p>
+                    
+                    <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; margin-bottom: 15px; min-height: 300px; max-height: 400px; overflow-y: auto;" id="chatMessages">
+                        <div style="background: #667eea; color: white; padding: 12px 15px; border-radius: 18px; margin-bottom: 12px; max-width: 80%; display: inline-block;">
+                            Hello! I'm your AI travel assistant. I can help you with recommendations, translations, bookings, and any questions about Oman. How can I assist you today?
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn" onclick="startVoiceAssistant()">🎤 Voice Input</button>
+                        <button class="btn btn-secondary" onclick="startAR()">📸 AR Scan</button>
+                    </div>
+
+                    <div class="input-group" style="margin-top: 15px;">
+                        <input type="text" id="chatInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendMessage()">
+                    </div>
+                    <button class="btn" onclick="sendMessage()">📤 Send Message</button>
+                </div>
+
+                <div class="card">
+                    <h3>💡 Quick Actions</h3>
+                    <div class="list-item" onclick="quickChat('Recommend best restaurants near me')">
+                        <span class="list-item-icon">🍽️</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Recommend restaurants</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                    <div class="list-item" onclick="quickChat('What are the must-visit attractions?')">
+                        <span class="list-item-icon">🏛️</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Must-visit attractions</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                    <div class="list-item" onclick="quickChat('Help me plan my day')">
+                        <span class="list-item-icon">📅</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Plan my day</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                    <div class="list-item" onclick="quickChat('Book hotel recommendations')">
+                        <span class="list-item-icon">🏨</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Hotel recommendations</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHALLENGES TAB -->
+            <div id="challenges" class="tab-content">
+                <div class="card">
+                    <div class="section-header">
+                        <h3 class="section-title">🏆 Tourist Challenges</h3>
+                        <div>
+                            <div style="font-size: 24px; font-weight: 700; color: #667eea;">1,250</div>
+                            <div style="font-size: 11px; color: #666;">Total Points</div>
+                        </div>
+                    </div>
+
+                    <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-around; text-align: center;">
+                            <div>
+                                <div style="font-size: 32px; margin-bottom: 5px;">🥇</div>
+                                <div style="font-size: 11px; color: #666;">Explorer</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 32px; margin-bottom: 5px;">🍽️</div>
+                                <div style="font-size: 11px; color: #666;">Foodie</div>
+                            </div>
+                            <div style="opacity: 0.4;">
+                                <div style="font-size: 32px; margin-bottom: 5px;">🌱</div>
+                                <div style="font-size: 11px; color: #666;">Eco</div>
+                            </div>
+                            <div style="opacity: 0.4;">
+                                <div style="font-size: 32px; margin-bottom: 5px;">📸</div>
+                                <div style="font-size: 11px; color: #666;">Photo</div>
+                            </div>
+                            <div style="opacity: 0.4;">
+                                <div style="font-size: 32px; margin-bottom: 5px;">🎒</div>
+                                <div style="font-size: 11px; color: #666;">Adventure</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <div>
+                            <div style="font-size: 11px; color: #e65100; text-transform: uppercase; margin-bottom: 3px;">Explorer</div>
+                            <div class="challenge-title">Visit 5 UNESCO Sites</div>
+                        </div>
+                        <div class="challenge-points">+500 pts</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%; background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%);"></div>
+                    </div>
+                    <div style="font-size: 11px; color: #666; margin-top: 5px;">2 / 5 completed</div>
+                </div>
+
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <div>
+                            <div style="font-size: 11px; color: #e65100; text-transform: uppercase; margin-bottom: 3px;">Cultural</div>
+                            <div class="challenge-title">Try 5 Traditional Omani Dishes</div>
+                        </div>
+                        <div class="challenge-points">+300 pts</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 60%; background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%);"></div>
+                    </div>
+                    <div style="font-size: 11px; color: #666; margin-top: 5px;">3 / 5 completed</div>
+                </div>
+
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <div>
+                            <div style="font-size: 11px; color: #e65100; text-transform: uppercase; margin-bottom: 3px;">Sustainability</div>
+                            <div class="challenge-title">Participate in Beach Cleanup</div>
+                        </div>
+                        <div class="challenge-points">+250 pts</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%; background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%);"></div>
+                    </div>
+                    <div style="font-size: 11px; color: #666; margin-top: 5px;">Not started</div>
+                </div>
+
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <div>
+                            <div style="font-size: 11px; color: #e65100; text-transform: uppercase; margin-bottom: 3px;">Photography</div>
+                            <div class="challenge-title">Capture 10 Iconic Landmarks</div>
+                        </div>
+                        <div class="challenge-points">+400 pts</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%; background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%);"></div>
+                    </div>
+                    <div style="font-size: 11px; color: #666; margin-top: 5px;">3 / 10 completed</div>
+                </div>
+
+                <div class="card">
+                    <h3>🏅 Leaderboard (This Month)</h3>
+                    <div class="list-item">
+                        <span style="font-size: 28px;">🥇</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Sarah Al-Balushi</div>
+                            <div class="list-item-subtitle">3,450 points</div>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <span style="font-size: 28px;">🥈</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Michael Chen</div>
+                            <div class="list-item-subtitle">2,890 points</div>
+                        </div>
+                    </div>
+                    <div class="list-item" style="background: #f0f0ff;">
+                        <span style="font-size: 28px;">🏆</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">You (Ahmed)</div>
+                            <div class="list-item-subtitle">1,250 points • Rank #8</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AUDIO TOURS TAB -->
+            <div id="audio" class="tab-content">
+                <div class="card">
+                    <h3>🎧 AI-Generated Audio Tours</h3>
+                    <p style="color: #666; font-size: 13px; margin-bottom: 15px;">Location-triggered narrations personalized to your interests</p>
+                    
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; padding: 25px; text-align: center; color: white; margin-bottom: 15px;">
+                        <div style="font-size: 48px; margin-bottom: 10px;">🎵</div>
+                        <div style="font-size: 18px; font-weight: 600; margin-bottom: 5px;">Nizwa Fort Historical Tour</div>
+                        <div style="font-size: 13px; opacity: 0.9; margin-bottom: 15px;">15 minutes • Historical Style</div>
+                        <div style="background: rgba(255,255,255,0.2); height: 4px; border-radius: 2px; margin-bottom: 10px; overflow: hidden;">
+                            <div style="background: white; height: 100%; width: 38%; border-radius: 2px;"></div>
+                        </div>
+                        <div style="font-size: 12px; display: flex; justify-content: space-between; margin-bottom: 15px;">
+                            <span>5:42</span>
+                            <span>15:00</span>
+                        </div>
+                        <button style="background: white; color: #667eea; border: none; padding: 12px 32px; border-radius: 25px; font-size: 15px; font-weight: 600; cursor: pointer;">⏸️ Pause</button>
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size: 13px; color: #666; margin-bottom: 8px; display: block;">Tour Style</label>
+                        <div class="tag-list">
+                            <span class="tag" style="background: #667eea; color: white;">Historical</span>
+                            <span class="tag">Educational</span>
+                            <span class="tag">Adventure</span>
+                            <span class="tag">Family</span>
+                            <span class="tag">Romantic</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📚 Available Tours</h3>
+                    
+                    <div class="list-item">
+                        <span class="list-item-icon">🕌</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Grand Mosque Tour</div>
+                            <div class="list-item-subtitle">22 min • Educational</div>
+                        </div>
+                        <span class="list-item-action">▶️</span>
+                    </div>
+
+                    <div class="list-item">
+                        <span class="list-item-icon">🏜️</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Wahiba Sands Adventure</div>
+                            <div class="list-item-subtitle">18 min • Adventure</div>
+                        </div>
+                        <span class="list-item-action">▶️</span>
+                    </div>
+
+                    <div class="list-item">
+                        <span class="list-item-icon">⛰️</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Jebel Akhdar Nature Walk</div>
+                            <div class="list-item-subtitle">25 min • Nature</div>
+                        </div>
+                        <span class="list-item-action">▶️</span>
+                    </div>
+
+                    <div class="list-item">
+                        <span class="list-item-icon">🏰</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Bahla Fort Heritage</div>
+                            <div class="list-item-subtitle">20 min • Historical</div>
+                        </div>
+                        <span class="list-item-action">▶️</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WELLNESS TAB -->
+            <div id="wellness" class="tab-content">
+                <div class="card">
+                    <h3>🧘 Wellness Recommendations</h3>
+                    <p style="color: #666; font-size: 13px; margin-bottom: 15px;">Health-conscious travel planning based on your fitness profile</p>
+                </div>
+
+                <div class="wellness-card">
+                    <div class="wellness-header">
+                        <div>
+                            <span class="wellness-icon">⛰️</span>
+                        </div>
+                        <div style="flex: 1;">
+                            <div class="wellness-title">Wadi Shab Hiking Trail</div>
+                            <div class="wellness-subtitle">Moderate • 12 km • 3-4 hours</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 12px; color: #00695c; line-height: 1.6;">
+                        Beautiful canyon hike with natural pools and waterfalls. Perfect for fitness enthusiasts.
+                    </div>
+                    <div class="progress-bar" style="margin-top: 10px;">
+                        <div class="progress-fill" style="width: 65%; background: linear-gradient(90deg, #00897b 0%, #00695c 100%);"></div>
+                    </div>
+                    <div style="font-size: 11px; color: #004d40; margin-top: 5px;">65% match with your fitness level</div>
+                </div>
+
+                <div class="wellness-card">
+                    <div class="wellness-header">
+                        <div>
+                            <span class="wellness-icon">🧘</span>
+                        </div>
+                        <div style="flex: 1;">
+                            <div class="wellness-title">Serenity Yoga Studio</div>
+                            <div class="wellness-subtitle">All Levels • Morning & Evening Classes</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 12px; color: #00695c; line-height: 1.6;">
+                        Beachfront yoga sessions with certified instructors. 7am and 6pm daily.
+                    </div>
+                    <div class="progress-bar" style="margin-top: 10px;">
+                        <div class="progress-fill" style="width: 80%; background: linear-gradient(90deg, #00897b 0%, #00695c 100%);"></div>
+                    </div>
+                    <div style="font-size: 11px; color: #004d40; margin-top: 5px;">80% match with your preferences</div>
+                </div>
+
+                <div class="wellness-card">
+                    <div class="wellness-header">
+                        <div>
+                            <span class="wellness-icon">💆</span>
+                        </div>
+                        <div style="flex: 1;">
+                            <div class="wellness-title">Anantara Spa</div>
+                            <div class="wellness-subtitle">Traditional Hammam • Full Body Massage</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 12px; color: #00695c; line-height: 1.6;">
+                        Luxury spa treatments using local ingredients. Traditional Omani wellness therapies.
+                    </div>
+                    <div class="progress-bar" style="margin-top: 10px;">
+                        <div class="progress-fill" style="width: 45%; background: linear-gradient(90deg, #00897b 0%, #00695c 100%);"></div>
+                    </div>
+                    <div style="font-size: 11px; color: #004d40; margin-top: 5px;">45% match with your budget</div>
+                </div>
+
+                <div class="card">
+                    <h3>🥗 Healthy Dining</h3>
+                    <div class="list-item">
+                        <span class="list-item-icon">🥑</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Fresh & Co.</div>
+                            <div class="list-item-subtitle">Vegan • Organic • 2.3 km away</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                    <div class="list-item">
+                        <span class="list-item-icon">🍲</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">The Healthy Bowl</div>
+                            <div class="list-item-subtitle">Mediterranean • Gluten-Free • 1.8 km</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INSURANCE TAB -->
+            <div id="insurance" class="tab-content">
+                <div class="card">
+                    <h3>🛡️ Travel Insurance</h3>
+                    <p style="color: #666; font-size: 13px; margin-bottom: 15px;">AI-recommended coverage based on your itinerary</p>
+                </div>
+
+                <div class="insurance-option">
+                    <div class="insurance-header">
+                        <div class="insurance-name">Basic Coverage</div>
+                        <div class="insurance-price">12 OMR</div>
+                    </div>
+                    <div class="insurance-features">
+                        ✅ Medical emergencies up to 50,000 OMR<br>
+                        ✅ Trip cancellation coverage<br>
+                        ✅ Lost luggage (up to 1,000 OMR)<br>
+                        ✅ 24/7 emergency assistance
+                    </div>
+                </div>
+
+                <div class="insurance-option selected">
+                    <div class="insurance-header">
+                        <div class="insurance-name">Comprehensive Coverage</div>
+                        <div class="insurance-price">28 OMR</div>
+                    </div>
+                    <div style="background: #51cf66; color: white; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; display: inline-block; margin-bottom: 10px;">🤖 AI Recommended</div>
+                    <div class="insurance-features">
+                        ✅ Medical emergencies up to 150,000 OMR<br>
+                        ✅ Trip cancellation & interruption<br>
+                        ✅ Lost/stolen luggage (up to 3,000 OMR)<br>
+                        ✅ Adventure sports coverage<br>
+                        ✅ Emergency evacuation<br>
+                        ✅ COVID-19 protection<br>
+                        ✅ 24/7 premium support
+                    </div>
+                </div>
+
+                <div class="insurance-option">
+                    <div class="insurance-header">
+                        <div class="insurance-name">Premium Coverage</div>
+                        <div class="insurance-price">45 OMR</div>
+                    </div>
+                    <div class="insurance-features">
+                        ✅ Medical emergencies up to 300,000 OMR<br>
+                        ✅ Full trip protection<br>
+                        ✅ Luxury luggage coverage (up to 5,000 OMR)<br>
+                        ✅ All adventure activities<br>
+                        ✅ Business equipment protection<br>
+                        ✅ Rental car coverage<br>
+                        ✅ VIP concierge service
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-success">💳 Purchase Coverage</button>
+                    <button class="btn btn-secondary">📄 View Details</button>
+                </div>
+
+                <div class="card" style="margin-top: 15px;">
+                    <h3>📋 Active Policies</h3>
+                    <div class="list-item">
+                        <span class="list-item-icon">✅</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Comprehensive Coverage</div>
+                            <div class="list-item-subtitle">Valid until Feb 28, 2026</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEARABLES TAB -->
+            <div id="wearables" class="tab-content">
+                <div class="card">
+                    <h3>⌚ Smart Wearable Integration</h3>
+                    <p style="color: #666; font-size: 13px; margin-bottom: 15px;">Connect your smartwatch for seamless travel experience</p>
+                </div>
+
+                <div class="wearable-sync">
+                    <div class="wearable-icon">⌚</div>
+                    <div class="wearable-status">Apple Watch Connected</div>
+                    <div class="wearable-detail">Last synced: 2 minutes ago</div>
+                    <button class="btn" style="margin-top: 15px; width: auto; padding: 10px 24px;">🔄 Sync Now</button>
+                </div>
+
+                <div class="card">
+                    <h3>📊 Today's Activity</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value">8,432</div>
+                            <div class="stat-label">Steps</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">5.2</div>
+                            <div class="stat-label">Kilometers</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">287</div>
+                            <div class="stat-label">Calories</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">78</div>
+                            <div class="stat-label">Heart Rate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🔔 Watch Features</h3>
+                    <div class="list-item">
+                        <span class="list-item-icon">📍</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Haptic Navigation</div>
+                            <div class="list-item-subtitle">Vibration guidance for directions</div>
+                        </div>
+                        <label style="position: relative; display: inline-block; width: 50px; height: 28px;">
+                            <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                            <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #667eea; transition: .4s; border-radius: 28px;"></span>
+                        </label>
+                    </div>
+                    <div class="list-item">
+                        <span class="list-item-icon">💳</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Contactless Payment</div>
+                            <div class="list-item-subtitle">Pay with your watch</div>
+                        </div>
+                        <label style="position: relative; display: inline-block; width: 50px; height: 28px;">
+                            <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                            <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #667eea; transition: .4s; border-radius: 28px;"></span>
+                        </label>
+                    </div>
+                    <div class="list-item">
+                        <span class="list-item-icon">🚨</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Quick SOS</div>
+                            <div class="list-item-subtitle">Emergency alert from watch</div>
+                        </div>
+                        <label style="position: relative; display: inline-block; width: 50px; height: 28px;">
+                            <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                            <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #667eea; transition: .4s; border-radius: 28px;"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📱 Supported Devices</h3>
+                    <div class="tag-list">
+                        <span class="tag">Apple Watch</span>
+                        <span class="tag">Galaxy Watch</span>
+                        <span class="tag">Fitbit</span>
+                        <span class="tag">Garmin</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MORE TAB -->
+            <div id="more" class="tab-content">
+                <div class="card">
+                    <h3>⚙️ Settings & More</h3>
+                </div>
+
+                <div class="card">
+                    <div class="list-item" onclick="openModal('offlineModal')">
+                        <span class="list-item-icon">📥</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Offline Mode</div>
+                            <div class="list-item-subtitle">Download maps & content</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                    <div class="list-item" onclick="openModal('notificationsModal')">
+                        <span class="list-item-icon">🔔</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Push Notifications</div>
+                            <div class="list-item-subtitle">Alerts & reminders</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                    <div class="list-item">
+                        <span class="list-item-icon">🌍</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Language Settings</div>
+                            <div class="list-item-subtitle">6 languages supported</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                    <div class="list-item">
+                        <span class="list-item-icon">👤</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Profile & Preferences</div>
+                            <div class="list-item-subtitle">Manage your account</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                    <div class="list-item">
+                        <span class="list-item-icon">⭐</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Rate This App</div>
+                            <div class="list-item-subtitle">Share your feedback</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                    <div class="list-item">
+                        <span class="list-item-icon">📄</span>
+                        <div class="list-item-content">
+                            <div class="list-item-title">Terms & Privacy</div>
+                            <div class="list-item-subtitle">Legal information</div>
+                        </div>
+                        <span class="list-item-action">›</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary">🚪 Logout</button>
+                <p style="text-align: center; color: #999; font-size: 12px; margin-top: 20px;">
+                    Version 1.0.0 | 21 Features Complete<br>
+                    Aligned with Oman Vision 2040
+                </p>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION -->
+        <div class="bottom-nav">
+            <div class="bottom-nav-item active" data-tab="home" onclick="switchTab('home')">
+                <div class="bottom-nav-icon">🏠</div>
+                <div class="bottom-nav-label">Home</div>
+            </div>
+            <div class="bottom-nav-item" data-tab="explore" onclick="switchTab('explore')">
+                <div class="bottom-nav-icon">🗺️</div>
+                <div class="bottom-nav-label">Explore</div>
+            </div>
+            <div class="bottom-nav-item" data-tab="itinerary" onclick="switchTab('itinerary')">
+                <div class="bottom-nav-icon">📋</div>
+                <div class="bottom-nav-label">Plan</div>
+            </div>
+            <div class="bottom-nav-item" data-tab="assistant" onclick="switchTab('assistant')">
+                <div class="bottom-nav-icon">💬</div>
+                <div class="bottom-nav-label">Assistant</div>
+            </div>
+            <div class="bottom-nav-item" data-tab="more" onclick="switchTab('more')">
+                <div class="bottom-nav-icon">⚙️</div>
+                <div class="bottom-nav-label">More</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    
+    <!-- Translator Modal -->
+    <div class="modal" id="translatorModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">🌐 Real-Time Translator</div>
+                <button class="close-modal" onclick="closeModal('translatorModal')">×</button>
+            </div>
+            <p style="font-size: 12px; color: #666; margin-bottom: 15px;">40+ languages with OCR camera support</p>
+            <div class="input-group">
+                <label>From Language</label>
+                <select>
+                    <option>English</option>
+                    <option>Arabic</option>
+                    <option>French</option>
+                    <option>German</option>
+                    <option>Hindi</option>
+                    <option>Urdu</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Enter Text or Speak</label>
+                <textarea rows="4" placeholder="Type or paste text here..."></textarea>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-secondary">🎤 Voice</button>
+                <button class="btn btn-secondary">📸 Scan</button>
+            </div>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                <div style="font-size: 11px; color: #666; text-transform: uppercase; margin-bottom: 5px;">Translation (Arabic)</div>
+                <div style="font-size: 14px; color: #333;">Translation will appear here...</div>
+            </div>
+            <button class="btn" style="margin-top: 15px;">🔄 Translate</button>
+        </div>
+    </div>
+
+    <!-- Emergency Modal -->
+    <div class="modal" id="emergencyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">🚨 Emergency & Safety</div>
+                <button class="close-modal" onclick="closeModal('emergencyModal')">×</button>
+            </div>
+            <p style="font-size: 12px; color: #666; margin-bottom: 15px;">One-tap emergency assistance</p>
+            
+            <button class="btn btn-danger" style="margin-bottom: 10px;" onclick="alert('📞 Calling Emergency 999...')">
+                🆘 SOS - Call 999
+            </button>
+            <button class="btn btn-secondary" style="margin-bottom: 10px;" onclick="alert('📍 Sharing your live location...')">
+                📍 Share Live Location
+            </button>
+            <button class="btn btn-secondary" style="margin-bottom: 10px;" onclick="alert('👮 Calling Police...')">
+                👮 Call Police Station
+            </button>
+            <button class="btn btn-secondary" style="margin-bottom: 10px;" onclick="alert('🏥 Calling Nearest Hospital...')">
+                🏥 Call Nearest Hospital
+            </button>
+            <button class="btn btn-secondary" onclick="alert('🏛️ Calling Embassy...')">
+                🏛️ Call Your Embassy
+            </button>
+
+            <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 10px; border-left: 4px solid #ffc107;">
+                <div style="font-size: 13px; font-weight: 600; color: #856404; margin-bottom: 5px;">⚠️ Emergency Contacts</div>
+                <div style="font-size: 12px; color: #856404; line-height: 1.6;">
+                    Police: 9999<br>
+                    Ambulance: 9999<br>
+                    Fire: 9999<br>
+                    Tourist Police: +968 24 560 444
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expense Tracker Modal -->
+    <div class="modal" id="expenseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">💰 Add Expense</div>
+                <button class="close-modal" onclick="closeModal('expenseModal')">×</button>
+            </div>
+            <div class="input-group">
+                <label>Category</label>
+                <select>
+                    <option>🏨 Accommodation</option>
+                    <option>🍽️ Food & Dining</option>
+                    <option>🚗 Transportation</option>
+                    <option>🎫 Attractions</option>
+                    <option>🛍️ Shopping</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Description</label>
+                <input type="text" placeholder="e.g., Lunch at restaurant">
+            </div>
+            <div class="input-group">
+                <label>Amount (OMR)</label>
+                <input type="number" placeholder="0.00">
+            </div>
+            <div class="input-group">
+                <label>Date</label>
+                <input type="date">
+            </div>
+            <button class="btn btn-secondary" style="margin-bottom: 10px;">📸 Scan Receipt (OCR)</button>
+            <button class="btn">💾 Save Expense</button>
+        </div>
+    </div>
+
+    <!-- Marketplace Modal -->
+    <div class="modal" id="marketplaceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">🛍️ Local Marketplace</div>
+                <button class="close-modal" onclick="closeModal('marketplaceModal')">×</button>
+            </div>
+            <p style="font-size: 12px; color: #666; margin-bottom: 15px;">Authentic Omani products from verified artisans</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div style="border: 1px solid #ddd; border-radius: 10px; padding: 12px; text-align: center;">
+                    <div style="font-size: 40px; margin-bottom: 8px;">🗡️</div>
+                    <div style="font-size: 13px; font-weight: 600; color: #333; margin-bottom: 3px;">Silver Khanjar</div>
+                    <div style="font-size: 14px; font-weight: 700; color: #667eea;">120 OMR</div>
+                    <div style="font-size: 10px; color: #51cf66; margin-top: 4px;">✓ Authentic</div>
+                </div>
+                <div style="border: 1px solid #ddd; border-radius: 10px; padding: 12px; text-align: center;">
+                    <div style="font-size: 40px; margin-bottom: 8px;">🌿</div>
+                    <div style="font-size: 13px; font-weight: 600; color: #333; margin-bottom: 3px;">Frankincense</div>
+                    <div style="font-size: 14px; font-weight: 700; color: #667eea;">25 OMR</div>
+                    <div style="font-size: 10px; color: #51cf66; margin-top: 4px;">🌱 Sustainable</div>
+                </div>
+                <div style="border: 1px solid #ddd; border-radius: 10px; padding: 12px; text-align: center;">
+                    <div style="font-size: 40px; margin-bottom: 8px;">🏺</div>
+                    <div style="font-size: 13px; font-weight: 600; color: #333; margin-bottom: 3px;">Pottery</div>
+                    <div style="font-size: 14px; font-weight: 700; color: #667eea;">35 OMR</div>
+                    <div style="font-size: 10px; color: #51cf66; margin-top: 4px;">✓ Authentic</div>
+                </div>
+                <div style="border: 1px solid #ddd; border-radius: 10px; padding: 12px; text-align: center;">
+                    <div style="font-size: 40px; margin-bottom: 8px;">🍯</div>
+                    <div style="font-size: 13px; font-weight: 600; color: #333; margin-bottom: 3px;">Omani Halwa</div>
+                    <div style="font-size: 14px; font-weight: 700; color: #667eea;">8 OMR</div>
+                    <div style="font-size: 10px; color: #51cf66; margin-top: 4px;">🌱 Local</div>
+                </div>
+            </div>
+            <button class="btn" style="margin-top: 15px;">🛒 View All Products</button>
+        </div>
+    </div>
+
+    <!-- AR Modal -->
+    <div class="modal" id="arModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">📱 AR Navigation</div>
+                <button class="close-modal" onclick="closeModal('arModal')">×</button>
+            </div>
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 250px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 64px; margin-bottom: 15px;">
+                📸
+            </div>
+            <p style="font-size: 13px; color: #666; text-align: center; margin-bottom: 15px;">Point your camera at any landmark for instant AR overlays with historical info, directions, and POI details.</p>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                <div style="font-size: 13px; font-weight: 600; color: #333; margin-bottom: 8px;">Features:</div>
+                <div style="font-size: 12px; color: #666; line-height: 1.6;">
+                    ✓ Real-time landmark recognition<br>
+                    ✓ Historical photo overlays<br>
+                    ✓ Turn-by-turn AR directions<br>
+                    ✓ POI information bubbles<br>
+                    ✓ Works with ARKit & ARCore
+                </div>
+            </div>
+            <button class="btn" onclick="alert('📱 AR Camera launching... (Demo mode)')">📸 Launch AR Camera</button>
+        </div>
+    </div>
+
+    <!-- Voice First Modal -->
+    <div class="modal" id="voiceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">🎤 Voice-First Interface</div>
+                <button class="close-modal" onclick="closeModal('voiceModal')">×</button>
+            </div>
+            <div style="text-align: center; padding: 30px 0;">
+                <div style="width: 120px; height: 120px; margin: 0 auto 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 64px; animation: pulse 2s infinite;">
+                    🎤
+                </div>
+                <div style="font-size: 18px; font-weight: 600; color: #333; margin-bottom: 10px;">Say "Hey Oman Guide"</div>
+                <div style="font-size: 13px; color: #666; margin-bottom: 20px;">Hands-free control in 6 languages</div>
+            </div>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                <div style="font-size: 13px; font-weight: 600; color: #333; margin-bottom: 8px;">Supported Languages:</div>
+                <div class="tag-list">
+                    <span class="tag">🇦🇪 Arabic</span>
+                    <span class="tag">🇬🇧 English</span>
+                    <span class="tag">🇮🇳 Hindi</span>
+                    <span class="tag">🇵🇰 Urdu</span>
+                    <span class="tag">🇫🇷 French</span>
+                    <span class="tag">🇩🇪 German</span>
+                </div>
+                <div style="font-size: 12px; color: #666; margin-top: 10px;">
+                    95%+ accuracy powered by RNN-LSTM & GPT-4
+                </div>
+            </div>
+            <button class="btn" onclick="alert('🎤 Listening... (Demo mode)')">🎤 Activate Voice Assistant</button>
+        </div>
+    </div>
+
+    <!-- Sign Language Modal -->
+    <div class="modal" id="signLanguageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">🤟 Sign Language Support</div>
+                <button class="close-modal" onclick="closeModal('signLanguageModal')">×</button>
+            </div>
+            <p style="font-size: 12px; color: #666; margin-bottom: 15px;">Video overlays for deaf and hard-of-hearing travellers</p>
+            
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 200px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 80px; margin-bottom: 15px;">
+                🤟
+            </div>
+            
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                <div style="font-size: 13px; font-weight: 600; color: #333; margin-bottom: 8px;">Supported Languages:</div>
+                <div style="font-size: 12px; color: #666; line-height: 1.6;">
+                    ✓ ArSL (Arabic Sign Language)<br>
+                    ✓ ASL (American Sign Language)<br>
+                    ✓ BSL (British Sign Language)
+                </div>
+            </div>
+            
+            <div style="background: #fff3cd; padding: 15px; border-radius: 10px; border-left: 4px solid #ffc107; margin-bottom: 15px;">
+                <div style="font-size: 12px; color: #856404; line-height: 1.6;">
+                    <strong>Available for:</strong><br>
+                    • Emergency phrases<br>
+                    • Attraction descriptions<br>
+                    • Navigation directions<br>
+                    • Common tourist phrases
+                </div>
+            </div>
+            
+            <button class="btn">📹 Browse Sign Language Videos</button>
+        </div>
+    </div>
+
+    <!-- Offline Mode Modal -->
+    <div class="modal" id="offlineModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">📥 Offline Mode</div>
+                <button class="close-modal" onclick="closeModal('offlineModal')">×</button>
+            </div>
+            <p style="font-size: 12px; color: #666; margin-bottom: 15px;">Download content for offline access</p>
+            
+            <div class="list-item">
+                <span class="list-item-icon">🗺️</span>
+                <div class="list-item-content">
+                    <div class="list-item-title">Muscat Region Map</div>
+                    <div class="list-item-subtitle">42 MB • Downloaded</div>
+                </div>
+                <span style="color: #51cf66; font-size: 20px;">✓</span>
+            </div>
+            
+            <div class="list-item">
+                <span class="list-item-icon">📋</span>
+                <div class="list-item-content">
+                    <div class="list-item-title">Saved Itineraries</div>
+                    <div class="list-item-subtitle">3 itineraries saved</div>
+                </div>
+                <span style="color: #51cf66; font-size: 20px;">✓</span>
+            </div>
+            
+            <div class="list-item">
+                <span class="list-item-icon">📞</span>
+                <div class="list-item-content">
+                    <div class="list-item-title">Emergency Contacts</div>
+                    <div class="list-item-subtitle">Always available offline</div>
+                </div>
+                <span style="color: #51cf66; font-size: 20px;">✓</span>
+            </div>
+            
+            <div class="list-item">
+                <span class="list-item-icon">🌐</span>
+                <div class="list-item-content">
+                    <div class="list-item-title">Translation Phrases</div>
+                    <div class="list-item-subtitle">500+ common phrases</div>
+                </div>
+                <span style="color: #51cf66; font-size: 20px;">✓</span>
+            </div>
+            
+            <button class="btn" style="margin-top: 15px;">📥 Download More Content</button>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div class="modal" id="notificationsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">🔔 Push Notifications</div>
+                <button class="close-modal" onclick="closeModal('notificationsModal')">×</button>
+            </div>
+            <p style="font-size: 12px; color: #666; margin-bottom: 15px;">Smart contextual notifications</p>
+            
+            <div style="background: #e3f2fd; padding: 15px; border-radius: 10px; border-left: 4px solid #2196f3; margin-bottom: 10px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div style="font-size: 13px; font-weight: 600; color: #1976d2; margin-bottom: 3px;">Attraction Closing Soon</div>
+                        <div style="font-size: 11px; color: #1976d2;">Sultan Qaboos Grand Mosque closes in 1 hour</div>
+                    </div>
+                    <span style="font-size: 24px;">🕌</span>
+                </div>
+            </div>
+            
+            <div style="background: #fff3e0; padding: 15px; border-radius: 10px; border-left: 4px solid #ff9800; margin-bottom: 10px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div style="font-size: 13px; font-weight: 600; color: #f57c00; margin-bottom: 3px;">Weather Alert</div>
+                        <div style="font-size: 11px; color: #f57c00;">High temperatures expected today (42°C)</div>
+                    </div>
+                    <span style="font-size: 24px;">☀️</span>
+                </div>
+            </div>
+            
+            <div style="background: #e8f5e9; padding: 15px; border-radius: 10px; border-left: 4px solid #4caf50; margin-bottom: 10px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <div style="font-size: 13px; font-weight: 600; color: #388e3c; margin-bottom: 3px;">Event Reminder</div>
+                        <div style="font-size: 11px; color: #388e3c;">Traditional music festival starting at 7 PM</div>
+                    </div>
+                    <span style="font-size: 24px;">🎵</span>
+                </div>
+            </div>
+            
+            <button class="btn btn-secondary" style="margin-top: 15px;">⚙️ Notification Settings</button>
+        </div>
+    </div>
+
+    <style>
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.querySelectorAll('.bottom-nav-item').forEach(item => item.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            document.querySelector(`.bottom-nav-item[data-tab="${tabName}"]`).classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            if (input.value.trim()) {
+                const userMessage = document.createElement('div');
+                userMessage.style.cssText = 'background: #f0f0f0; color: #333; padding: 12px 15px; border-radius: 18px; margin-bottom: 12px; max-width: 80%; margin-left: auto; text-align: right;';
+                userMessage.textContent = input.value;
+                messagesContainer.appendChild(userMessage);
+                
+                const userText = input.value;
+                input.value = '';
+                
+                setTimeout(() => {
+                    const botMessage = document.createElement('div');
+                    botMessage.style.cssText = 'background: #667eea; color: white; padding: 12px 15px; border-radius: 18px; margin-bottom: 12px; max-width: 80%; display: inline-block;';
+                    botMessage.textContent = generateAIResponse(userText);
+                    messagesContainer.appendChild(botMessage);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        function quickChat(message) {
+            document.getElementById('chatInput').value = message;
+            sendMessage();
+        }
+
+        function generateAIResponse(userInput) {
+            const responses = {
+                'recommend': "I'd recommend trying these authentic restaurants near you: Bait Al Luban (Omani cuisine), The Beach Restaurant (seafood), or Kargeen Café (traditional with garden setting). All highly rated!",
+                'must-visit': "The must-visit attractions in Oman include Sultan Qaboos Grand Mosque, Mutrah Souq, Wahiba Sands, Jebel Akhdar, Nizwa Fort, and Wadi Shab. Would you like a detailed itinerary?",
+                'plan': "I can create a perfect day plan for you! Based on your location, I suggest: Morning at Grand Mosque, lunch at Mutrah Souq, afternoon at Royal Opera House, and evening sunset walk at Corniche. Shall I generate a detailed itinerary?",
+                'hotel': "Based on your preferences and budget, I recommend: 5-star: Al Bustan Palace, Mid-range: Mutrah Hotel, Budget: Muscat International Hotel. All have excellent reviews and locations!"
+            };
+            
+            for (let key in responses) {
+                if (userInput.toLowerCase().includes(key)) {
+                    return responses[key];
+                }
+            }
+            
+            return "I'm here to help! I can assist with recommendations, bookings, translations, directions, and any questions about Oman. What would you like to know?";
+        }
+
+        function generateItinerary() {
+            document.getElementById('generatedItinerary').style.display = 'block';
+            document.getElementById('generatedItinerary').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function startVoiceAssistant() {
+            alert('🎤 Voice Assistant activated!\n\nListening for "Hey Oman Guide"...\n\n(This is a prototype - voice features use RNN-LSTM with 95%+ accuracy in production)');
+        }
+
+        function startAR() {
+            alert('📱 AR Navigation launching!\n\nPoint your camera at landmarks for instant overlays...\n\n(This is a prototype - AR features use ARKit/ARCore in production)');
+        }
+
+        setInterval(() => {
+            const time = new Date().toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: false 
+            });
+            document.querySelector('.status-bar span:first-child').textContent = time;
+        }, 1000);
+
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+
+        console.log('🇴🇲 Oman Smart Tourism App - 21 Features Complete');
+        console.log('✅ Core Features: 14 | ✨ Enhanced Features: 7');
+    </script>
+</body>
+</html>
